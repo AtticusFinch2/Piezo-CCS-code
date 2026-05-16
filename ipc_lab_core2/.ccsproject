@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?ccsproject version="1.0"?>
+<projectOptions>
+	<ccsVariant value="50:Theia-based"/>
+	<ccsVersion value="70.5.0"/>
+	<deviceFamily value="C2000"/>
+	<executableActions value=""/>
+	<createSlaveProjects value=""/>
+	<templateProperties value="id=empty_ipc_lab_lp.projectspec.multicore_lp_f2837xd_core2"/>
+	<origin value="C:\ti\C2000Ware_26_00_00_00\training\device\f2837xd\empty_ipc_lab\empty_ipc_lab_lp.projectspec"/>
+	<filesToOpen value=""/>
+</projectOptions>

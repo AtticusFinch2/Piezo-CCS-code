@@ -1,0 +1,227 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --board "/boards/LAUNCHXL_F28379D" --device "F2837xD" --part "F2837xD_337ZWT" --package "F2837xD_337ZWT" --context "CPU1" --product "C2000WARE@26.00.00.00"
+ * @v2CliArgs --board "/boards/LAUNCHXL_F28379D" --device "TMS320F28377D" --package "337ZWT" --context "CPU1" --product "C2000WARE@26.00.00.00"
+ * @versions {"tool":"1.27.0+4565"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const adc   = scripting.addModule("/driverlib/adc.js", {}, false);
+const adc1  = adc.addInstance();
+const dac   = scripting.addModule("/driverlib/dac.js", {}, false);
+const dac1  = dac.addInstance();
+const epwm  = scripting.addModule("/driverlib/epwm.js", {}, false);
+const epwm1 = epwm.addInstance();
+const epwm2 = epwm.addInstance();
+const epwm3 = epwm.addInstance();
+const epwm4 = epwm.addInstance();
+const epwm5 = epwm.addInstance();
+const epwm6 = epwm.addInstance();
+const gpio  = scripting.addModule("/driverlib/gpio.js", {}, false);
+const gpio1 = gpio.addInstance();
+const gpio2 = gpio.addInstance();
+const ipc   = scripting.addModule("/driverlib/ipc.js");
+const CMD   = scripting.addModule("/utilities/cmd_tool/cmd_syscfg/source/CMD");
+const CMD1  = CMD.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+adc1.$name                          = "myADC0";
+adc1.enabledSOCs                    = ["ADC_SOC_NUMBER0"];
+adc1.soc0Trigger                    = "ADC_TRIGGER_EPWM2_SOCA";
+adc1.adcClockPrescaler              = "ADC_CLK_DIV_4_0";
+adc1.interruptPulseMode             = "ADC_PULSE_END_OF_CONV";
+adc1.enabledInts                    = ["ADC_INT_NUMBER1"];
+adc1.enableInterrupt1               = true;
+adc1.registerInterrupts             = ["1"];
+adc1.enableInterrupt1ContinuousMode = true;
+adc1.adcSignalMode                  = "ADC_MODE_DIFFERENTIAL";
+adc1.adcResolutionMode              = "ADC_RESOLUTION_16BIT";
+adc1.soc0SampleWindow               = 64;
+adc1.soc0Channel                    = "ADC_CH_ADCIN2_ADCIN3";
+adc1.adcInt1.interruptHandler       = "adcA1ISR";
+adc1.adcInt1.enableInterrupt        = true;
+
+dac1.$name            = "myDAC0";
+dac1.enableOutput     = true;
+dac1.referenceVoltage = "DAC_REF_ADC_VREFHI";
+
+const default_warning = scripting.addModule("/driverlib/default_warning.js", {}, false);
+scripting.suppress("Add the \'Device Support\' module in order to use Clock Tree tool and generate device support files\\. This suggestion can be ignored if not using the Clock Tree tool\\.", default_warning);
+
+epwm1.epwmTimebase_hsClockDiv                                  = "EPWM_HSCLOCK_DIVIDER_1";
+epwm1.epwmTimebase_phaseEnable                                 = true;
+epwm1.epwmTimebase_counterMode                                 = "EPWM_COUNTER_MODE_UP";
+epwm1.epwmEventTrigger_EPWM_SOC_A_triggerEnable                = true;
+epwm1.epwmEventTrigger_EPWM_SOC_A_triggerSource                = "EPWM_SOC_TBCTR_PERIOD";
+epwm1.epwmEventTrigger_EPWM_SOC_A_triggerEventPrescalar        = "1";
+epwm1.$hardware                                                = system.deviceData.board.components.BP_SITE_1.subComponents.PWM_LOC2;
+epwm1.epwmEventTrigger_enableInterrupt                         = true;
+epwm1.epwmCounterCompare_cmpA                                  = 49;
+epwm1.$name                                                    = "myEPWM_intgen";
+epwm1.epwmCounterCompare_shadowLoadModeCMPA                    = "EPWM_COMP_LOAD_ON_SYNC_CNTR_ZERO";
+epwm1.epwmTimebase_period                                      = 1799;
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_PERIOD  = "EPWM_AQ_OUTPUT_HIGH";
+epwm1.epwmTimebase_periodLink                                  = "EPWM_LINK_WITH_EPWM_5";
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA = "EPWM_AQ_OUTPUT_HIGH";
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPB = "EPWM_AQ_OUTPUT_LOW";
+epwm1.aQual.padConfig                                          = "OD";
+
+epwm2.epwmTimebase_hsClockDiv                                  = "EPWM_HSCLOCK_DIVIDER_1";
+epwm2.epwmTimebase_counterMode                                 = "EPWM_COUNTER_MODE_UP";
+epwm2.$hardware                                                = system.deviceData.board.components.BP_SITE_2.subComponents.PWM_LOC2;
+epwm2.epwmCounterCompare_cmpB                                  = 1199;
+epwm2.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm2.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_PERIOD  = "EPWM_AQ_OUTPUT_HIGH";
+epwm2.epwmTimebase_phaseEnable                                 = true;
+epwm2.$name                                                    = "myEPWM5";
+epwm2.epwmCounterCompare_cmpA                                  = 999;
+epwm2.epwmCounterCompare_shadowLoadModeCMPA                    = "EPWM_COMP_LOAD_ON_SYNC_CNTR_ZERO";
+epwm2.epwmCounterCompare_shadowLoadModeCMPB                    = "EPWM_COMP_LOAD_ON_SYNC_CNTR_ZERO";
+epwm2.epwmTimebase_period                                      = 1799;
+epwm2.epwmTimebase_periodLink                                  = "EPWM_LINK_WITH_EPWM_5";
+epwm2.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm2.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPB = "EPWM_AQ_OUTPUT_HIGH";
+epwm2.aQual.padConfig                                          = "OD";
+
+epwm3.$name                                                    = "myEPWM1";
+epwm3.copyFrom                                                 = "myEPWM5";
+epwm3.epwmTimebase_hsClockDiv                                  = "EPWM_HSCLOCK_DIVIDER_1";
+epwm3.epwmTimebase_period                                      = 1799;
+epwm3.epwmTimebase_counterMode                                 = "EPWM_COUNTER_MODE_UP";
+epwm3.epwmTimebase_phaseEnable                                 = true;
+epwm3.epwmCounterCompare_cmpA                                  = 999;
+epwm3.epwmCounterCompare_cmpB                                  = 1199;
+epwm3.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm3.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_PERIOD  = "EPWM_AQ_OUTPUT_HIGH";
+epwm3.$hardware                                                = system.deviceData.board.components.BP_SITE_1.subComponents.PWM_LOC3;
+epwm3.epwmTimebase_periodLink                                  = "EPWM_LINK_WITH_EPWM_5";
+epwm3.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm3.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPB = "EPWM_AQ_OUTPUT_HIGH";
+epwm3.aQual.padConfig                                          = "OD";
+
+epwm4.$name                                                    = "myEPWM2";
+epwm4.$hardware                                                = system.deviceData.board.components.BP_SITE_2.subComponents.PWM_LOC1;
+epwm4.copyFrom                                                 = "myEPWM1";
+epwm4.epwmTimebase_hsClockDiv                                  = "EPWM_HSCLOCK_DIVIDER_1";
+epwm4.epwmTimebase_period                                      = 1799;
+epwm4.epwmTimebase_counterMode                                 = "EPWM_COUNTER_MODE_UP";
+epwm4.epwmTimebase_phaseEnable                                 = true;
+epwm4.epwmCounterCompare_cmpA                                  = 999;
+epwm4.epwmCounterCompare_cmpB                                  = 1199;
+epwm4.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA = "EPWM_AQ_OUTPUT_HIGH";
+epwm4.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPB = "EPWM_AQ_OUTPUT_LOW";
+epwm4.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm4.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_PERIOD  = "EPWM_AQ_OUTPUT_HIGH";
+epwm4.epwmTimebase_periodLink                                  = "EPWM_LINK_WITH_EPWM_5";
+
+epwm5.$name                                                    = "myEPWM3";
+epwm5.copyFrom                                                 = "myEPWM5";
+epwm5.epwmTimebase_hsClockDiv                                  = "EPWM_HSCLOCK_DIVIDER_1";
+epwm5.epwmTimebase_period                                      = 1799;
+epwm5.epwmTimebase_counterMode                                 = "EPWM_COUNTER_MODE_UP";
+epwm5.epwmTimebase_phaseEnable                                 = true;
+epwm5.epwmCounterCompare_cmpA                                  = 999;
+epwm5.epwmCounterCompare_shadowLoadModeCMPA                    = "EPWM_COMP_LOAD_ON_SYNC_CNTR_ZERO";
+epwm5.epwmCounterCompare_cmpB                                  = 1199;
+epwm5.epwmCounterCompare_shadowLoadModeCMPB                    = "EPWM_COMP_LOAD_ON_SYNC_CNTR_ZERO";
+epwm5.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA = "EPWM_AQ_OUTPUT_HIGH";
+epwm5.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPB = "EPWM_AQ_OUTPUT_LOW";
+epwm5.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm5.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_PERIOD  = "EPWM_AQ_OUTPUT_HIGH";
+epwm5.epwmTimebase_periodLink                                  = "EPWM_LINK_WITH_EPWM_5";
+
+epwm6.$hardware                                                = system.deviceData.board.components.BP_SITE_2.subComponents.PWM_LOC3;
+epwm6.copyFrom                                                 = "myEPWM5";
+epwm6.epwmTimebase_hsClockDiv                                  = "EPWM_HSCLOCK_DIVIDER_1";
+epwm6.epwmTimebase_period                                      = 1799;
+epwm6.epwmTimebase_counterMode                                 = "EPWM_COUNTER_MODE_UP";
+epwm6.epwmTimebase_phaseEnable                                 = true;
+epwm6.epwmCounterCompare_cmpA                                  = 999;
+epwm6.epwmCounterCompare_shadowLoadModeCMPA                    = "EPWM_COMP_LOAD_ON_SYNC_CNTR_ZERO";
+epwm6.epwmCounterCompare_cmpB                                  = 1199;
+epwm6.epwmCounterCompare_shadowLoadModeCMPB                    = "EPWM_COMP_LOAD_ON_SYNC_CNTR_ZERO";
+epwm6.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm6.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_PERIOD  = "EPWM_AQ_OUTPUT_HIGH";
+epwm6.$name                                                    = "myEPWM4";
+epwm6.epwmTimebase_periodLink                                  = "EPWM_LINK_WITH_EPWM_5";
+epwm6.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm6.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPB = "EPWM_AQ_OUTPUT_HIGH";
+epwm6.aQual.padConfig                                          = "OD";
+
+gpio1.$name             = "LED4";
+gpio1.$hardware         = system.deviceData.board.components.LED4;
+gpio1.direction         = "GPIO_DIR_MODE_OUT";
+gpio1.writeInitialValue = true;
+gpio1.initialValue      = 1;
+
+gpio2.$name             = "LED5";
+gpio2.$hardware         = system.deviceData.board.components.LED5;
+gpio2.direction         = "GPIO_DIR_MODE_OUT";
+gpio2.controllerCore    = "GPIO_CORE_CPU2";
+gpio2.writeInitialValue = true;
+
+ipc.ipcRegisterFlag          = ["IPC_FLAG0","IPC_FLAG31"];
+ipc.enableInterrupt0         = true;
+ipc.flagHandler31            = "IPC_SYNC";
+ipc.registerInterrupts       = ["1"];
+ipc.ipcInt1.interruptHandler = "ipc1_ISR";
+ipc.ipcInt1.enableInterrupt  = true;
+
+CMD.activateCMD = true;
+
+CMD1.$name                               = "CMD0";
+CMD1.sectionMemory_stack                 = ["RAMM1"];
+CMD1.sectionMemory_bss                   = ["RAMLS5"];
+CMD1.sectionMemory_data                  = ["RAMLS5"];
+CMD1.sectionMemory_sysmem                = ["RAMLS5"];
+CMD1.sectionMemory_binit                 = ["FLASHA"];
+CMD1.sectionAlignEnable_binit            = true;
+CMD1.sectionMemory_ramfunc               = ["FLASHD"];
+CMD1.sectionAlignEnable_ramfunc          = true;
+CMD1.sectionRun_ramfunc                  = ["RAMLS0"];
+CMD1.sectionRunFromDifferentAddr_ramfunc = true;
+CMD1.sectionMemory_text                  = ["FLASHB","FLASHC","FLASHD","FLASHE"];
+CMD1.sectionAlignEnable_text             = true;
+CMD1.sectionMemory_cinit                 = ["FLASHA"];
+CMD1.sectionAlignEnable_cinit            = true;
+CMD1.sectionMemory_switch                = ["FLASHA"];
+CMD1.sectionAlignEnable_switch           = true;
+CMD1.sectionMemory_init_array            = ["FLASHB"];
+CMD1.sectionAlignEnable_init_array       = true;
+CMD1.sectionMemory_const                 = ["FLASHF"];
+CMD1.sectionAlignEnable_const            = true;
+CMD1.sectionMemory_ovly                  = ["FLASHA"];
+CMD1.sectionAlignEnable_ovly             = true;
+CMD1.sectionMemory_codestart             = "0x080000";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+epwm1.epwm.$suggestSolution           = "EPWM2";
+epwm1.epwm.epwm_aPin.$suggestSolution = "boosterpack1.38";
+epwm1.epwm.epwm_bPin.$suggestSolution = "boosterpack1.37";
+epwm2.epwm.$suggestSolution           = "EPWM5";
+epwm2.epwm.epwm_aPin.$suggestSolution = "boosterpack2.78";
+epwm2.epwm.epwm_bPin.$suggestSolution = "boosterpack2.77";
+epwm3.epwm.$suggestSolution           = "EPWM3";
+epwm3.epwm.epwm_aPin.$suggestSolution = "boosterpack1.36";
+epwm3.epwm.epwm_bPin.$suggestSolution = "boosterpack1.35";
+epwm4.epwm.$suggestSolution           = "EPWM4";
+epwm4.epwm.epwm_aPin.$suggestSolution = "boosterpack2.80";
+epwm4.epwm.epwm_bPin.$suggestSolution = "boosterpack2.79";
+epwm5.epwm.$suggestSolution           = "EPWM8";
+epwm5.epwm.epwm_aPin.$suggestSolution = "boosterpack2.74";
+epwm5.epwm.epwm_bPin.$suggestSolution = "boosterpack2.73";
+epwm6.epwm.$suggestSolution           = "EPWM6";
+epwm6.epwm.epwm_aPin.$suggestSolution = "boosterpack2.76";
+epwm6.epwm.epwm_bPin.$suggestSolution = "boosterpack2.75";
+gpio1.gpioPin.$suggestSolution        = "GPIO31";
+gpio2.gpioPin.$suggestSolution        = "GPIO34";

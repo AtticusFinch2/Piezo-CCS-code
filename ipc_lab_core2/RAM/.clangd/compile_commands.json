@@ -1,0 +1,17 @@
+[
+   {
+      "directory" : "C:/Users/brady/workspace_ccstheia/ipc_lab_core2/RAM",
+      "command"   : "clang++ -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2\" -I\"C:/ti/C2000Ware_26_00_00_00\" -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2/device\" -I\"C:/ti/C2000Ware_26_00_00_00/driverlib/f2837xd/driverlib\" -I\"C:/ti/ccs2050/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DCPU2 -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2/RAM/syscfg\"",
+      "file"      : "C:/Users/brady/workspace_ccstheia/ipc_lab_core2/device/F2837xD_CodeStartBranch.asm"
+   },
+   {
+      "directory" : "C:/Users/brady/workspace_ccstheia/ipc_lab_core2/RAM",
+      "command"   : "clang++ -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2\" -I\"C:/ti/C2000Ware_26_00_00_00\" -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2/device\" -I\"C:/ti/C2000Ware_26_00_00_00/driverlib/f2837xd/driverlib\" -I\"C:/ti/ccs2050/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DCPU2 -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2/RAM/syscfg\" -xc",
+      "file"      : "C:/Users/brady/workspace_ccstheia/ipc_lab_core2/device/device.c"
+   },
+   {
+      "directory" : "C:/Users/brady/workspace_ccstheia/ipc_lab_core2/RAM",
+      "command"   : "clang++ -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2\" -I\"C:/ti/C2000Ware_26_00_00_00\" -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2/device\" -I\"C:/ti/C2000Ware_26_00_00_00/driverlib/f2837xd/driverlib\" -I\"C:/ti/ccs2050/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DCPU2 -I\"C:/Users/brady/workspace_ccstheia/ipc_lab_core2/RAM/syscfg\" -xc",
+      "file"      : "C:/Users/brady/workspace_ccstheia/ipc_lab_core2/lab_main_cpu2.c"
+   }
+]
